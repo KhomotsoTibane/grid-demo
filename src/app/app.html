@@ -24,7 +24,7 @@
 
   <!-- sortable + filterable + paging -->
   <!-- for data operations on the server, use abtraction -->
-  <kendo-grid
+  <!-- <kendo-grid
     [data]="gridData"
     [pageable]="true"
     [skip]="skip"
@@ -40,21 +40,95 @@
     <kendo-grid-column field="category.name" title="Category"></kendo-grid-column>
     <kendo-grid-column field="packageType.name" title="Package"></kendo-grid-column>
     <kendo-grid-column field="unitPrice" title="Price"></kendo-grid-column>
-  </kendo-grid>
+  </kendo-grid> -->
 
-  <!-- sort + filter + group
-<kendo-grid
-  [data]="gridView"
-  [sortable]="true"
-  [filterable]="true"
-  [groupable]="true"
-  [pageable]="true"
-  [pageSize]="5"
-  [skip]="skip"
-  (dataStateChange)="onDataStateChange($event)"
->
-  <kendo-grid-column field="productId" title="ID" [width]="100" filter="numeric"></kendo-grid-column>
-  <kendo-grid-column field="productName" title="Name" filter="text"></kendo-grid-column>
-  <kendo-grid-column field="unitPrice" title="Price" filter="numeric"></kendo-grid-column>
-</kendo-grid> -->
+  <!-- sort + filter + group -->
+  <!-- <kendo-grid
+    [data]="gridData"
+    [pageable]="true"
+    [skip]="skip"
+    [pageSize]="pageSize"
+    [sortable]="true"
+    [sort]="sort"
+    [height]="300"
+    [selectable]="selectableSettings"
+    (selectionChange)="onSelectionChange($event)"
+    (pageChange)="onPageChange($event)"
+    (sortChange)="onSortChange($event)"
+  >
+    <kendo-grid-column field="productId" title="ID" [width]="100"></kendo-grid-column>
+    <kendo-grid-column field="productName" title="Name"></kendo-grid-column>
+    <kendo-grid-column field="category.name" title="Category"></kendo-grid-column>
+    <kendo-grid-column field="packageType.name" title="Package"></kendo-grid-column>
+    <kendo-grid-column field="unitPrice" title="Price"></kendo-grid-column>
+  </kendo-grid> -->
+
+  <!-- state -->
+
+  <!-- <kendo-grid
+    [data]="gridData"
+    [pageable]="true"
+    [skip]="gridState.skip"
+    [pageSize]="gridState.take"
+    [sortable]="true"
+    [sort]="gridState.sort"
+    [height]="300"
+    [selectable]="selectableSettings"
+    (selectionChange)="onSelectionChange($event)"
+    (dataStateChange)="onDataStateChange($event)"
+  >
+    <kendo-grid-column field="productId" title="ID" [width]="100"></kendo-grid-column>
+    <kendo-grid-column field="productName" title="Name"></kendo-grid-column>
+    <kendo-grid-column field="category.name" title="Category"></kendo-grid-column>
+    <kendo-grid-column field="packageType.name" title="Package"></kendo-grid-column>
+    <kendo-grid-column field="unitPrice" title="Price"></kendo-grid-column>
+  </kendo-grid> -->
+
+  <!-- groups -->
+
+  <!-- <kendo-grid
+    [data]="gridData"
+    [pageable]="true"
+    [skip]="gridState.skip"
+    [pageSize]="gridState.take"
+    [sortable]="true"
+    [sort]="gridState.sort"
+    [height]="300"
+    [selectable]="selectableSettings"
+    [groupable]="true"
+    [group]="gridState.group"
+    (selectionChange)="onSelectionChange($event)"
+    (dataStateChange)="onDataStateChange($event)"
+  >
+    <kendo-grid-column field="productId" title="ID" [width]="100"></kendo-grid-column>
+    <kendo-grid-column field="productName" title="Name"></kendo-grid-column>
+    <kendo-grid-column field="category.name" title="Category"></kendo-grid-column>
+    <kendo-grid-column field="packageType.name" title="Package"></kendo-grid-column>
+    <kendo-grid-column field="unitPrice" title="Price"></kendo-grid-column>
+  </kendo-grid> -->
+
+  <!-- filter -->
+
+  <kendo-grid
+    [data]="gridData"
+    [pageable]="true"
+    [skip]="gridState.skip"
+    [pageSize]="gridState.take"
+    [sortable]="true"
+    [sort]="gridState.sort"
+    [height]="300"
+    [selectable]="selectableSettings"
+    [groupable]="true"
+    [filterable]="true"
+    [filter]="gridState.filter"
+    [group]="gridState.group"
+    (selectionChange)="onSelectionChange($event)"
+    (dataStateChange)="onDataStateChange($event)"
+  >
+    <kendo-grid-column field="productId" title="ID" [width]="50" [filterable]="false"></kendo-grid-column>
+    <kendo-grid-column field="productName" title="Name"></kendo-grid-column>
+    <kendo-grid-column field="category.name" title="Category"></kendo-grid-column>
+    <kendo-grid-column field="packageType.name" title="Package"></kendo-grid-column>
+    <kendo-grid-column field="unitPrice" title="Price"></kendo-grid-column>
+  </kendo-grid>
 </main>

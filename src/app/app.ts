@@ -9,6 +9,7 @@ import {
 import { products } from '../products';
 import { Product } from '../product';
 import { BehaviorSubject, Subscription } from 'rxjs';
+import { orderBy, process, SortDescriptor, State } from '@progress/kendo-data-query';
 
 @Component({
   selector: 'app-root',
@@ -26,8 +27,24 @@ export class App implements OnInit {
   //public gridData: GridDataResult | undefined;
   public gridData: GridDataResult = { data: [], total: 0 };
 
-  public skip = 0;
-  public pageSize = 2;
+  // public skip = 0;
+  // public pageSize = 3;
+
+  public gridState: State = {
+    skip: 0,
+    take: 4,
+    sort: [],
+    group: [],
+  };
+
+  //sort
+  public sort: SortDescriptor[] = [
+    {
+      field: 'productName',
+      dir: 'asc',
+    },
+  ];
+
   // Columns
   public columns: string[] = ['productId', 'productName', 'category.name', 'unitPrice'];
   public hiddenColumns: string[] = [];
@@ -41,10 +58,7 @@ export class App implements OnInit {
     this.items$.next(products);
 
     this.items$.subscribe((items: Product[]) => {
-      this.gridData = {
-        data: items.slice(this.skip, this.skip + this.pageSize),
-        total: items.length,
-      };
+      this.gridData = process(items, this.gridState);
     });
   }
 
@@ -55,18 +69,34 @@ export class App implements OnInit {
     }
   }
 
-  public onPageChange(args: PageChangeEvent) {
-    this.skip = args.skip;
+  // public onPageChange(args: PageChangeEvent) {
+  //   this.skip = args.skip;
+  //   this.refresh();
+  // }
+
+  // public onSortChange(args: SortDescriptor[]) {
+  //   console.log('args', args);
+  //   this.sort = args;
+  //   this.refresh();
+  // }
+
+  public onDataStateChange(newState: State) {
+    this.gridState = newState;
     this.refresh();
   }
 
   public refresh(): void {
     const allItems = this.items$.value;
-    this.gridData = {
-      data: allItems.slice(this.skip, this.skip + this.pageSize),
-      total: allItems.length,
-    };
+    this.gridData = process(allItems, this.gridState);
   }
+
+  // public refresh(): void {
+  //   const allItems = this.items$.value;
+  //   this.gridData = {
+  //     data: allItems.slice(this.skip, this.skip + this.pageSize),
+  //     total: allItems.length,
+  //   };
+  // }
 
   public hideColumn(field: string): void {
     this.hiddenColumns.push(field);
